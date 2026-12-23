@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home</title>
+    <style>
+
+</style>
+    <link rel="stylesheet" href="stlyle.css">
+    <link rel="icon" href="logo.jpg.jpeg">
+    <meta name="description" content="Majestic Smart Solution - Smart home automation, security, and modern living.">
+<meta property="og:title" content="Majestic Smart Solution">
+<meta property="og:description" content="Experience the future of smart living.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="logo.jpg.jpeg">
+</head>
+<body>
+
+    <header>
+        <h2>SMART HOME</h2>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Services</a>
+            <a href="#">Projects</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+       <img src="logo.jpg" alt="Logo" width="180">
+        <p>Experience the future of smart living.</p>
+        <button onclick="document.getElementById('services').scrollIntoView({behavior: 'smooth'})">Explore More</button>
+    </section>
+<section id="services">
+    <h2>Our Smart Services</h2>
+    <p>Smart Lighting 💡</p>
+    <p>Smart Security 🔒</p>
+    <p>Temperature Control 🌡️</p>
+</section>
+<section class="projects">
+    <h2>OUR PROJECTS</h2>
+    <p>Discover our latest smart home projects.</p>
+
+    <div class="project-container">
+
+        <div class="project-card">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0">
+            <h3>Modern Living Room</h3>
+            <p>Smart lighting and comfortable living.</p>
+        </div>
+
+        <div class="project-card">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c">
+            <h3>Smart Villa</h3>
+            <p>Complete smart home automation.</p>
+        </div>
+
+        <div class="project-card">
+            <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea">
+            <h3>Luxury Home</h3>
+            <p>Modern technology for your home.</p>
+        </div>
+
+    </div>
+</section><section id="contact" class="contact-section">
+  <div class="contact-container">
+    <h2>Contact Us</h2>
+    <p>Have a question about our smart home solutions? Send us a message!</p>
+
+    <form class="contact-form" action="#" method="POST">
+      <div class="input-group">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+      </div>
+
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="input-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+      </div>
+
+      <button type="submit" class="send-btn">Send</button>
+    </form>
+  </div>
+</section><footer class="site-footer">
+  <div class="footer-brand">
+  <img src="logo.jpg" alt="Majestic Smart Solution Logo" width="180">
+  <p>Internet of Things & Automation</p>
+</div>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <p class="footer-copy">© 2026 Smart Home. All right...</p>
+  </div>
+</footer>
+   <script>
+  const form = document.querySelector('.contact-form');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      alert('تم إرسال رسالتك بنجاح! هنتواصل معاك قريب.');
+      form.reset();
+    });
+  }
+</script>
+<button type="button" class="back-to-top" aria-label="Back to top">↑</button>
+<script>
+  const topBtn = document.querySelector('.back-to-top');
+  window.addEventListener('scroll', () => {
+    if (topBtn) topBtn.classList.toggle('show', window.scrollY > 300);
+  });
+  if (topBtn) {
+    topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+
+  const contactForm = document.querySelector('.contact-form');
+  if (contactForm) {
+    let status = contactForm.querySelector('.form-status');
+    if (!status) {
+      status = document.createElement('p');
+      status.className = 'form-status';
+      contactForm.appendChild(status);
+    }
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      status.textContent = 'Message sent successfully. We will contact you soon.';
+      contactForm.reset();
+    });
+  }
+</script>
+<div class="project-modal" aria-hidden="true">
+  <div class="project-modal-box">
+    <h3 class="project-modal-title"></h3>
+    <p class="project-modal-desc"></p>
+    <button type="button" class="project-modal-close">Close</button>
+  </div>
+</div>
+
+<script>
+  const navLinks = document.querySelectorAll('nav a[href^="#"]');
+  const sections = [...navLinks]
+    .map((a) => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+
+  window.addEventListener('scroll', () => {
+    const pos = window.scrollY + 140;
+    let currentId = '';
+    sections.forEach((sec) => {
+      if (pos >= sec.offsetTop) currentId = '#' + sec.id;
+    });
+    navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === currentId));
+  });
+
+  const modal = document.querySelector('.project-modal');
+  const modalTitle = document.querySelector('.project-modal-title');
+  const modalDesc = document.querySelector('.project-modal-desc');
+  const modalClose = document.querySelector('.project-modal-close');
+
+  document.querySelectorAll('.project-card, [data-project]').forEach((card) => {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', () => {
+      modalTitle.textContent = card.dataset.title || card.querySelector('h3')?.textContent || 'Smart Project';
+      modalDesc.textContent = card.dataset.desc || card.querySelector('p')?.textContent || 'Full smart automation setup.';
+      modal.classList.add('open');
+    });
+  });
+
+  modalClose?.addEventListener('click', () => modal.classList.remove('open'));
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('open');
+  });
+
+  const form = document.querySelector('.contact-form');
+  if (form) {
+    const status = form.querySelector('.form-status') || document.createElement('p');
+    status.className = 'form-status';
+    if (!status.parentElement) form.appendChild(status);
+
+    form.addEventListener('submit', async (e) => {
+      if (!form.action || form.action.includes('YOUR_FORM_ID')) return;
+      e.preventDefault();
+      status.textContent = 'Sending...';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' }
+        });
+        if (res.ok) {
+          status.textContent = 'Message sent successfully.';
+          form.reset();
+        } else {
+          status.textContent = 'Could not send message. Try again.';
+        }
+      } catch {
+        status.textContent = 'Network error. Check connection.';
+      }
+    });
+  }
+</script>
+</body>
+</html>
